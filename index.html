@@ -274,6 +274,10 @@
           ⚡ Simulate QR Scan Check-In
         </button>
 
+        <button type="button" id="downloadQrBtn" class="btn btn-secondary full-width-btn">
+          ⬇ Download QR Code (PNG)
+        </button>
+
         <div class="pass-meta">
           <div><span>Campus</span><strong id="passCampus">Talisay Main</strong></div>
           <div><span>Status</span><strong id="passStatus">Present</strong></div>
@@ -283,6 +287,8 @@
     </div>
   </div>
 
+  <!-- Real QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
