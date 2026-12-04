@@ -324,7 +324,6 @@ function openQrModal(student) {
   document.getElementById('passStatus').textContent = student.status;
   document.getElementById('passTime').textContent = student.timeIn;
 
-  // Deterministic pseudo-QR matrix based on student ID
   const qrBox = document.getElementById('qrVisual');
   qrBox.innerHTML = '';
   const seed = student.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
