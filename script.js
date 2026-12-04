@@ -468,13 +468,18 @@ function openQrModal(student) {
 
   const qrBox = document.getElementById('qrVisual');
   qrBox.innerHTML = '';
-  const seed = student.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  for (let i = 0; i < 49; i++) {
-    const cell = document.createElement('div');
-    const isCorner = (i < 3 || (i >= 4 && i < 7)) && (i % 7 < 3 || i % 7 > 3);
-    const filled = isCorner || ((seed * (i + 3)) % 5 !== 0);
-    cell.className = filled ? 'qr-cell' : 'qr-cell empty';
-    qrBox.appendChild(cell);
+
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(qrBox, {
+      text: student.id,
+      width: 152,
+      height: 152,
+      colorDark: '#0b5d3b',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } else {
+    qrBox.textContent = student.id;
   }
 
   qrModal.classList.remove('hidden');
@@ -483,8 +488,25 @@ function openQrModal(student) {
 document.getElementById('simulateQrScanBtn').addEventListener('click', () => {
   if (!activePassStudentId) return;
   const statusVal = document.getElementById('checkinStatusSelect').value;
-  processTerminalInput(`CHMSU-QR:${activePassStudentId}`, statusVal);
+  processTerminalInput(activePassStudentId, statusVal);
   qrModal.classList.add('hidden');
+});
+
+document.getElementById('downloadQrBtn').addEventListener('click', () => {
+  if (!activePassStudentId) return;
+  const qrBox = document.getElementById('qrVisual');
+  const img = qrBox.querySelector('img');
+  const canvas = qrBox.querySelector('canvas');
+  const dataUrl = img && img.src ? img.src : canvas ? canvas.toDataURL('image/png') : null;
+
+  if (dataUrl) {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `CHMSU_QR_${activePassStudentId}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
 });
 
 /* CSV Export & Print */
