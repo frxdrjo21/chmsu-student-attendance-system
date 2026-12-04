@@ -20,7 +20,23 @@ function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      // I-update lang ang record ni Penetrante, Fred Rojo kung naka-save pa sa 20250101
+      if (Array.isArray(parsed.students)) {
+        parsed.students.forEach(s => {
+          if (s.name === 'Penetrante, Fred Rojo' || s.id === '20250101') {
+            s.id = '20251522';
+          }
+        });
+      }
+      if (Array.isArray(parsed.logs)) {
+        parsed.logs.forEach(l => {
+          if (typeof l.text === 'string' && l.text.includes('Penetrante, Fred Rojo')) {
+            l.text = l.text.replace(/20250101/g, '20251522');
+          }
+        });
+      }
+      return parsed;
     } catch (e) {
       console.error('Corrupted storage, resetting.', e);
     }
