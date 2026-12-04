@@ -6,7 +6,7 @@
   <title>CHMSU Student Attendance Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -41,8 +41,15 @@
           <option value="PEPF03 - PATHFit 3: Dances (BSIS 2D)">PEPF03 - PATHFit 3: Dances (BSIS 2D)</option>
         </select>
 
-        <div class="clock-pill" id="liveClock">--:--:--</div>
-        <button id="resetDemoBtn" class="btn btn-outline-danger" title="Click twice to reset demo data">Reset Demo</button>
+        <div class="clock-pill" id="liveClock" title="Real-time System Clock">--:--:--</div>
+
+        <button id="darkModeBtn" class="btn btn-theme" type="button" title="Toggle Dark Mode">
+          🌙 Dark
+        </button>
+
+        <button id="resetDemoBtn" class="btn btn-outline-danger" type="button" title="Click twice to reset demo data">
+          Reset Demo
+        </button>
       </div>
     </div>
   </header>
@@ -79,48 +86,56 @@
 
     <!-- Navigation Tabs -->
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="checkin">Live Check-In & QR Pass</button>
-      <button class="tab-btn" data-tab="roster">Master Roster</button>
-      <button class="tab-btn" data-tab="reports">Reports & CSV Export</button>
+      <button type="button" class="tab-btn active" data-tab="checkin">Live Terminal & QR Scanner</button>
+      <button type="button" class="tab-btn" data-tab="roster">Master Roster</button>
+      <button type="button" class="tab-btn" data-tab="reports">Reports & CSV Export</button>
     </nav>
 
-    <!-- TAB 1: Live Check-In & QR Simulator -->
+    <!-- TAB 1: Live Check-In Terminal & QR Scanner -->
     <section id="tab-checkin" class="tab-panel active">
       <div class="panel-grid">
         <div class="card">
-          <h2>Quick ID Check-In</h2>
-          <p class="muted">Enter a Student ID (e.g., <code>20251234</code>) or click a student card on the right to log attendance.</p>
+          <div class="card-header-row">
+            <h2>Student ID & QR Terminal</h2>
+            <span class="live-dot-badge"><span class="pulse-dot"></span> TERMINAL READY</span>
+          </div>
+          <p class="muted">Type an 8-digit Student ID (e.g., <code>20250101</code>) and press <strong>Enter</strong>, or paste a scanned QR payload.</p>
 
           <form id="checkinForm" class="checkin-form">
             <input
               type="text"
               id="studentIdInput"
-              placeholder="Enter 8-digit Student ID (e.g. 20251234)"
-              maxlength="8"
-              pattern="\d{8}"
-              inputmode="numeric"
+              placeholder="Scan QR or Enter 8-digit ID (e.g. 20250101)"
+              maxlength="32"
               autocomplete="off"
+              autofocus
               required
             />
             <select id="checkinStatusSelect">
               <option value="Present">Present</option>
               <option value="Late">Late</option>
             </select>
-            <button type="submit" class="btn btn-primary">Log Time-In</button>
+            <button type="submit" class="btn btn-primary">Record Time-In</button>
           </form>
 
-          <div id="checkinFeedback" class="feedback-box">Ready for student scan or manual ID entry.</div>
+          <!-- Success / Error Banner -->
+          <div id="checkinFeedback" class="feedback-box">
+            Ready for student QR scan or manual 8-digit ID entry.
+          </div>
 
           <div class="recent-logs">
-            <h3>Recent Activity Log</h3>
+            <div class="logs-header">
+              <h3>Live Terminal Activity Log</h3>
+              <span class="muted small-text" id="logCountBadge">0 logs</span>
+            </div>
             <ul id="activityLogList" class="activity-list"></ul>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header-row">
-            <h2>Quick Tap Attendance</h2>
-            <span class="badge-soft">Click card to toggle status • QR icon for Pass</span>
+            <h2>Quick Tap & QR Pass</h2>
+            <span class="badge-soft">Tap card to cycle status • QR for Pass</span>
           </div>
           <div id="quickCardsGrid" class="quick-cards-grid"></div>
         </div>
@@ -140,7 +155,11 @@
               <option value="Absent">Absent</option>
             </select>
           </div>
-          <button id="openAddModalBtn" class="btn btn-primary">+ Add Student</button>
+
+          <div class="bulk-actions">
+            <button type="button" id="markAllPresentBtn" class="btn btn-secondary">Mark All Present</button>
+            <button type="button" id="openAddModalBtn" class="btn btn-primary">+ Add Student</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -153,7 +172,7 @@
                 <th>Status</th>
                 <th>Time In</th>
                 <th>Remarks</th>
-                <th>Pass / Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="rosterTableBody"></tbody>
@@ -168,11 +187,11 @@
         <div class="card-header-row">
           <div>
             <h2>Session Summary Report</h2>
-            <p class="muted" id="reportMeta">Talisay Main Campus • ISENAR 203 - Enterprise Architechture (BSIS 2D)</p>
+            <p class="muted" id="reportMeta">Talisay Main Campus • GECCON - The Contemporary World (BSIS 2D)</p>
           </div>
           <div class="export-actions">
-            <button id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
-            <button id="printReportBtn" class="btn btn-secondary">Print / Save PDF</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-primary">Download CSV</button>
+            <button type="button" id="printReportBtn" class="btn btn-secondary">Print / Save PDF</button>
           </div>
         </div>
 
@@ -207,15 +226,15 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3>Register Student to Session</h3>
-        <button class="icon-close" id="closeAddModalBtn">&times;</button>
+        <button type="button" class="icon-close" id="closeAddModalBtn">×</button>
       </div>
       <form id="addStudentForm" class="stack-form">
         <label>
-          Student ID
-          <input type="text" id="newStudentId" placeholder="e.g. 2025-00109" required />
+          8-Digit Student ID
+          <input type="text" id="newStudentId" placeholder="e.g. 20251800" maxlength="8" pattern="\d{8}" inputmode="numeric" required />
         </label>
         <label>
-          Full Name
+          Full Name (Last Name, First Name)
           <input type="text" id="newStudentName" placeholder="e.g. Dela Cruz, Juan M." required />
         </label>
         <label>
@@ -242,14 +261,19 @@
   <div id="qrPassModal" class="modal hidden">
     <div class="modal-card pass-card">
       <div class="pass-banner">
-        <span>CARLOS HILADO MEMORIAL STATE UNIVERSITY</span>
-        <button class="icon-close light" id="closeQrModalBtn">&times;</button>
+        <span>CHMSU DIGITAL ATTENDANCE PASS</span>
+        <button type="button" class="icon-close light" id="closeQrModalBtn">×</button>
       </div>
       <div class="pass-body">
         <div class="qr-box" id="qrVisual"></div>
         <h3 id="passName">Student Name</h3>
-        <p class="mono" id="passId">20251234</p>
+        <p class="mono" id="passId">20250101</p>
         <p class="muted" id="passSection">BSIS 2D</p>
+
+        <button type="button" id="simulateQrScanBtn" class="btn btn-primary full-width-btn">
+          ⚡ Simulate QR Scan Check-In
+        </button>
+
         <div class="pass-meta">
           <div><span>Campus</span><strong id="passCampus">Talisay Main</strong></div>
           <div><span>Status</span><strong id="passStatus">Present</strong></div>
