@@ -1,18 +1,20 @@
-const STORAGE_KEY = 'chmsu_ams_data_v1';
+const STORAGE_KEY = 'chmsu_ams_data_v2';
+const THEME_KEY = 'chmsu_ams_theme';
 
 const DEFAULT_STUDENTS = [
-  { id: '20250101', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
-  { id: '20251627', name: 'Dence, Kherbymhar', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
-  { id: '20251532', name: 'Mario, Ven Joseph', section: 'BSIS 2D', status: 'Late', timeIn: '--', remarks: '' },
-  { id: '20251570', name: 'Silva, Ma. Katrina', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20250101', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '07:55 AM', remarks: '' },
+  { id: '20251627', name: 'Dence, Kherbymhar', section: 'BSIS 2D', status: 'Present', timeIn: '07:56 AM', remarks: '' },
+  { id: '20251532', name: 'Mario, Ven Joseph', section: 'BSIS 2D', status: 'Late', timeIn: '08:12 AM', remarks: '' },
+  { id: '20251570', name: 'Silva, Ma. Katrina', section: 'BSIS 2D', status: 'Present', timeIn: '07:58 AM', remarks: '' },
   { id: '20251747', name: 'San Juan, Jewel', section: 'BSIS 2D', status: 'Absent', timeIn: '--', remarks: '' },
-  { id: '20251760', name: 'Quingco, Daine Andrew', section: 'BSIS 2D', status: 'Present', timeIn: '', remarks: '' },
-  { id: '20251637', name: 'Nombrado, Carl Edril', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
-  { id: '20251730', name: 'Obregon, Julia Hanna', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' }
+  { id: '20251760', name: 'Quingco, Daine Andrew', section: 'BSIS 2D', status: 'Present', timeIn: '07:59 AM', remarks: '' },
+  { id: '20251637', name: 'Nombrado, Carl Edril', section: 'BSIS 2D', status: 'Present', timeIn: '08:00 AM', remarks: '' },
+  { id: '20251730', name: 'Obregon, Julia Hanna', section: 'BSIS 2D', status: 'Present', timeIn: '08:01 AM', remarks: '' }
 ];
 
 let state = loadState();
 let resetArmed = false;
+let activePassStudentId = null;
 
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -25,13 +27,13 @@ function loadState() {
   }
   return {
     campus: 'Talisay Main Campus',
-    session: 'IS 214 - Systems Analysis & Design (BSIS 2D)',
+    session: 'GECCON - The Contemporary World (BSIS 2D)',
     notes: '',
     logs: [
-      { text: '2025-00101 (Penetrante, Fred Rojo) marked Present', time: '07:54 AM' },
-      { text: '2025-00103 (Magbanua, Jericho Luis) marked Late', time: '08:14 AM' }
+      { text: '20250101 (Penetrante, Fred Rojo) marked Present', time: '07:55 AM' },
+      { text: '20251532 (Mario, Ven Joseph) marked Late', time: '08:12 AM' }
     ],
-    students: structuredClone(DEFAULT_STUDENTS)
+    students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS))
   };
 }
 
@@ -43,22 +45,73 @@ function getCurrentTimeStr() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-/* Live Clock */
+/* Dark Mode System */
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.body.classList.toggle('dark-mode', isDark);
+  const btn = document.getElementById('darkModeBtn');
+  if (btn) {
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+  }
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+document.getElementById('darkModeBtn').addEventListener('click', () => {
+  const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, nextTheme);
+  applyTheme(nextTheme);
+});
+
+/* Live Real-Time Date & Clock System */
 function updateClock() {
   const now = new Date();
-  document.getElementById('liveClock').textContent = now.toLocaleTimeString([], {
+  const datePart = now.toLocaleDateString('en-PH', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric'
+  });
+  const timePart = now.toLocaleTimeString('en-PH', {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit'
   });
+  document.getElementById('liveClock').textContent = `${datePart} • ${timePart}`;
 }
 setInterval(updateClock, 1000);
 updateClock();
 
+/* Subtle Terminal Beep on Successful Check-in */
+function playSuccessBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.12);
+  } catch (e) {
+    // Ignore audio restriction if browser blocks autoplay
+  }
+}
+
 /* Render All Views */
 function renderAll() {
-  document.getElementById('campusSelect').value = state.campus;
-  document.getElementById('sessionSelect').value = state.session;
+  const campusEl = document.getElementById('campusSelect');
+  const sessionEl = document.getElementById('sessionSelect');
+
+  if ([...campusEl.options].some(o => o.value === state.campus)) {
+    campusEl.value = state.campus;
+  }
+  if ([...sessionEl.options].some(o => o.value === state.session)) {
+    sessionEl.value = state.session;
+  }
+
   document.getElementById('sessionNotes').value = state.notes || '';
   document.getElementById('reportMeta').textContent = `${state.campus} • ${state.session}`;
 
@@ -105,7 +158,7 @@ function renderQuickCards() {
     card.innerHTML = `
       <div>
         <strong>${student.name}</strong>
-        <small>${student.id} • ${student.timeIn}</small>
+        <small>${student.id} • ${student.timeIn || '--'}</small>
       </div>
       <div class="chip-actions">
         <span class="pill pill-${student.status}">${student.status}</span>
@@ -127,8 +180,11 @@ function renderQuickCards() {
 
 function renderActivityLogs() {
   const list = document.getElementById('activityLogList');
+  const countBadge = document.getElementById('logCountBadge');
   list.innerHTML = '';
-  state.logs.slice(0, 12).forEach(item => {
+  countBadge.textContent = `${state.logs.length} logs`;
+
+  state.logs.slice(0, 15).forEach(item => {
     const li = document.createElement('li');
     li.innerHTML = `<span>${item.text}</span><strong class="mono">${item.time}</strong>`;
     list.appendChild(li);
@@ -151,6 +207,11 @@ function renderRosterTable() {
     return matchesSearch && matchesStatus;
   });
 
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:1.5rem;">No matching students found.</td></tr>`;
+    return;
+  }
+
   filtered.forEach(student => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -164,12 +225,15 @@ function renderRosterTable() {
           <option value="Absent" ${student.status === 'Absent' ? 'selected' : ''}>Absent</option>
         </select>
       </td>
-      <td class="mono">${student.timeIn}</td>
+      <td class="mono">${student.timeIn || '--'}</td>
       <td>
-        <input type="text" class="table-input remarks-input" data-id="${student.id}" value="${student.remarks}" placeholder="Add remark..." />
+        <input type="text" class="table-input remarks-input" data-id="${student.id}" value="${student.remarks || ''}" placeholder="Add remark..." />
       </td>
       <td>
-        <button type="button" class="qr-mini-btn view-pass-btn" data-id="${student.id}">Pass</button>
+        <div class="action-cell">
+          <button type="button" class="qr-mini-btn view-pass-btn" data-id="${student.id}">QR Pass</button>
+          <button type="button" class="btn-del-mini delete-student-btn" data-id="${student.id}" title="Remove student">✕</button>
+        </div>
       </td>
     `;
     tbody.appendChild(tr);
@@ -195,6 +259,22 @@ function renderRosterTable() {
     btn.addEventListener('click', (e) => {
       const st = state.students.find(s => s.id === e.target.dataset.id);
       if (st) openQrModal(st);
+    });
+  });
+
+  document.querySelectorAll('.delete-student-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const targetId = e.target.dataset.id;
+      const st = state.students.find(s => s.id === targetId);
+      if (st && confirm(`Remove ${st.name} (${st.id}) from roster?`)) {
+        state.students = state.students.filter(s => s.id !== targetId);
+        state.logs.unshift({
+          text: `Removed ${st.id} (${st.name}) from roster`,
+          time: getCurrentTimeStr()
+        });
+        saveState();
+        renderAll();
+      }
     });
   });
 }
@@ -225,21 +305,37 @@ function cycleStudentStatus(id) {
   updateStudentStatus(id, next);
 }
 
-/* Check-in Form */
+/* Check-in Form (Supports both 8-digit Student ID and CHMSU QR Payload) */
+function processTerminalInput(rawValue, statusVal) {
+  const feedback = document.getElementById('checkinFeedback');
+  const idMatch = rawValue.match(/\d{8}/);
+  const cleanId = idMatch ? idMatch[0] : rawValue.trim();
+
+  const updated = updateStudentStatus(cleanId, statusVal);
+  if (updated) {
+    playSuccessBeep();
+    feedback.className = 'feedback-box success-banner';
+    feedback.innerHTML = `
+      <span class="success-title">✓ Attendance Recorded Successfully!</span>
+      <span><strong>${updated.name}</strong> (<code>${updated.id}</code>) marked <strong>${updated.status}</strong> at <strong>${updated.timeIn}</strong>.</span>
+    `;
+    return true;
+  } else {
+    feedback.className = 'feedback-box error-banner';
+    feedback.innerHTML = `<strong>Student Not Found:</strong> ID <code>${cleanId}</code> is not registered in this session.`;
+    return false;
+  }
+}
+
 document.getElementById('checkinForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const idInput = document.getElementById('studentIdInput');
   const statusVal = document.getElementById('checkinStatusSelect').value;
-  const feedback = document.getElementById('checkinFeedback');
-  const rawId = idInput.value.trim();
 
-  const updated = updateStudentStatus(rawId, statusVal);
-  if (updated) {
-    feedback.innerHTML = `Logged <strong>${updated.name}</strong> (${updated.id}) as <strong>${updated.status}</strong> at ${updated.timeIn}.`;
+  if (processTerminalInput(idInput.value, statusVal)) {
     idInput.value = '';
-  } else {
-    feedback.innerHTML = `Student ID <code>${rawId}</code> not found in current roster.`;
   }
+  idInput.focus();
 });
 
 /* Tabs */
@@ -273,6 +369,23 @@ document.getElementById('sessionNotes').addEventListener('input', (e) => {
 document.getElementById('searchInput').addEventListener('input', renderRosterTable);
 document.getElementById('statusFilter').addEventListener('change', renderRosterTable);
 
+/* Bulk Mark All Present */
+document.getElementById('markAllPresentBtn').addEventListener('click', () => {
+  const nowStr = getCurrentTimeStr();
+  state.students.forEach(s => {
+    s.status = 'Present';
+    if (!s.timeIn || s.timeIn === '--') {
+      s.timeIn = nowStr;
+    }
+  });
+  state.logs.unshift({
+    text: `Bulk action: All ${state.students.length} students marked Present`,
+    time: nowStr
+  });
+  saveState();
+  renderAll();
+});
+
 /* Add Student Modal */
 const addModal = document.getElementById('addStudentModal');
 document.getElementById('openAddModalBtn').addEventListener('click', () => addModal.classList.remove('hidden'));
@@ -285,6 +398,11 @@ document.getElementById('addStudentForm').addEventListener('submit', (e) => {
   const name = document.getElementById('newStudentName').value.trim();
   const section = document.getElementById('newStudentSection').value.trim();
   const status = document.getElementById('newStudentStatus').value;
+
+  if (!/^\d{8}$/.test(id)) {
+    alert('Please enter a valid 8-digit Student ID.');
+    return;
+  }
 
   if (state.students.some(s => s.id === id)) {
     alert('Student ID already exists in this roster.');
@@ -301,7 +419,7 @@ document.getElementById('addStudentForm').addEventListener('submit', (e) => {
   });
 
   state.logs.unshift({
-    text: `Added ${id} (${name}) as ${status}`,
+    text: `Registered ${id} (${name}) as ${status}`,
     time: getCurrentTimeStr()
   });
 
@@ -317,12 +435,13 @@ const qrModal = document.getElementById('qrPassModal');
 document.getElementById('closeQrModalBtn').addEventListener('click', () => qrModal.classList.add('hidden'));
 
 function openQrModal(student) {
+  activePassStudentId = student.id;
   document.getElementById('passName').textContent = student.name;
   document.getElementById('passId').textContent = student.id;
   document.getElementById('passSection').textContent = `${student.section} • ${state.session}`;
   document.getElementById('passCampus').textContent = state.campus;
   document.getElementById('passStatus').textContent = student.status;
-  document.getElementById('passTime').textContent = student.timeIn;
+  document.getElementById('passTime').textContent = student.timeIn || '--';
 
   const qrBox = document.getElementById('qrVisual');
   qrBox.innerHTML = '';
@@ -338,28 +457,36 @@ function openQrModal(student) {
   qrModal.classList.remove('hidden');
 }
 
+document.getElementById('simulateQrScanBtn').addEventListener('click', () => {
+  if (!activePassStudentId) return;
+  const statusVal = document.getElementById('checkinStatusSelect').value;
+  processTerminalInput(`CHMSU-QR:${activePassStudentId}`, statusVal);
+  qrModal.classList.add('hidden');
+});
+
 /* CSV Export & Print */
 document.getElementById('exportCsvBtn').addEventListener('click', () => {
   const headers = ['Student ID', 'Full Name', 'Section', 'Status', 'Time In', 'Remarks', 'Campus', 'Session'];
   const rows = state.students.map(s => [
     s.id,
-    `"${s.name}"`,
-    `"${s.section}"`,
+    `"${s.name.replace(/"/g, '""')}"`,
+    `"${s.section.replace(/"/g, '""')}"`,
     s.status,
-    s.timeIn,
-    `"${s.remarks}"`,
-    `"${state.campus}"`,
-    `"${state.session}"`
+    s.timeIn || '--',
+    `"${(s.remarks || '').replace(/"/g, '""')}"`,
+    `"${state.campus.replace(/"/g, '""')}"`,
+    `"${state.session.replace(/"/g, '""')}"`
   ]);
 
-  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('
-');
+  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = `CHMSU_Attendance_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
 });
 
