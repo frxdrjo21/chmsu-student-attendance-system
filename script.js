@@ -1,14 +1,14 @@
 const STORAGE_KEY = 'chmsu_ams_data_v1';
 
 const DEFAULT_STUDENTS = [
-  { id: '2025-00101', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '07:54 AM', remarks: 'Class Beadle' },
-  { id: '2025-00102', name: 'Villanueva, Camille Joy', section: 'BSIS 2D', status: 'Present', timeIn: '07:56 AM', remarks: '' },
-  { id: '2025-00103', name: 'Magbanua, Jericho Luis', section: 'BSIS 2D', status: 'Late', timeIn: '08:14 AM', remarks: 'Traffic from Bacolod' },
-  { id: '2025-00104', name: 'Gamboa, Alyssa Mae', section: 'BSIS 2D', status: 'Present', timeIn: '07:58 AM', remarks: '' },
-  { id: '2025-00105', name: 'Sison, Rafael Benedict', section: 'BSIS 2D', status: 'Absent', timeIn: '--', remarks: 'No notice yet' },
-  { id: '2025-00106', name: 'Tupas, Trisha Nicole', section: 'BSIS 2D', status: 'Present', timeIn: '07:59 AM', remarks: '' },
-  { id: '2025-00107', name: 'Alvarez, Christian Paul', section: 'BSIS 2D', status: 'Present', timeIn: '08:00 AM', remarks: '' },
-  { id: '2025-00108', name: 'Diaz, Bea Katrina', section: 'BSIS 2D', status: 'Absent', timeIn: '--', remarks: 'Medical excuse submitted' }
+  { id: '20250101', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251627', name: 'Dence, Kherbymhar', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251532', name: 'Mario, Ven Joseph', section: 'BSIS 2D', status: 'Late', timeIn: '--', remarks: '' },
+  { id: '20251570', name: 'Silva, Ma. Katrina', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251747', name: 'San Juan, Jewel', section: 'BSIS 2D', status: 'Absent', timeIn: '--', remarks: '' },
+  { id: '20251760', name: 'Quingco, Daine Andrew', section: 'BSIS 2D', status: 'Present', timeIn: '', remarks: '' },
+  { id: '20251637', name: 'Nombrado, Carl Edril', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251730', name: 'Obregon, Julia Hanna', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' }
 ];
 
 let state = loadState();
