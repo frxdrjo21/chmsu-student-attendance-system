@@ -742,27 +742,24 @@ th {
 }
 
 .qr-box {
-  width: 140px;
-  height: 140px;
+  width: 176px;
+  height: 176px;
   margin: 0 auto 1rem;
   padding: 10px;
   border: 2px solid var(--chmsu-green);
-  border-radius: 10px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #ffffff;
 }
 
-.qr-cell {
-  background: #111827;
-  border-radius: 1px;
+.qr-box img,
+.qr-box canvas {
+  display: block;
+  width: 152px !important;
+  height: 152px !important;
 }
-
-.qr-cell.empty {
-  background: transparent;
-}
-
 .pass-meta {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
