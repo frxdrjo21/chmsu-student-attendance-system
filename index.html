@@ -95,7 +95,10 @@
             <input
               type="text"
               id="studentIdInput"
-              placeholder="Enter Student ID (e.g. 20251234)"
+              placeholder="Enter 8-digit Student ID (e.g. 20251234)"
+              maxlength="8"
+              pattern="\d{8}"
+              inputmode="numeric"
               autocomplete="off"
               required
             />
