@@ -30,7 +30,7 @@ function loadState() {
     session: 'GECCON - The Contemporary World (BSIS 2D)',
     notes: '',
     logs: [
-      { text: '20250101 (Penetrante, Fred Rojo) marked Present', time: '07:55 AM' },
+      { text: '20251522 (Penetrante, Fred Rojo) marked Present', time: '07:55 AM' },
       { text: '20251532 (Mario, Ven Joseph) marked Late', time: '08:12 AM' }
     ],
     students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS))
