@@ -2,7 +2,7 @@ const STORAGE_KEY = 'chmsu_ams_data_v2';
 const THEME_KEY = 'chmsu_ams_theme';
 
 const DEFAULT_STUDENTS = [
-  { id: '20250101', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '07:55 AM', remarks: '' },
+  { id: '20251522', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '07:55 AM', remarks: '' },
   { id: '20251627', name: 'Dence, Kherbymhar', section: 'BSIS 2D', status: 'Present', timeIn: '07:56 AM', remarks: '' },
   { id: '20251532', name: 'Mario, Ven Joseph', section: 'BSIS 2D', status: 'Late', timeIn: '08:12 AM', remarks: '' },
   { id: '20251570', name: 'Silva, Ma. Katrina', section: 'BSIS 2D', status: 'Present', timeIn: '07:58 AM', remarks: '' },
