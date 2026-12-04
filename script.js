@@ -1,15 +1,39 @@
-const STORAGE_KEY = 'chmsu_ams_data_v2';
+const STORAGE_KEY = 'chmsu_ams_data_v3';
 const THEME_KEY = 'chmsu_ams_theme';
 
 const DEFAULT_STUDENTS = [
-  { id: '20251522', name: 'Penetrante, Fred Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '07:55 AM', remarks: '' },
-  { id: '20251627', name: 'Dence, Kherbymhar', section: 'BSIS 2D', status: 'Present', timeIn: '07:56 AM', remarks: '' },
-  { id: '20251532', name: 'Mario, Ven Joseph', section: 'BSIS 2D', status: 'Late', timeIn: '08:12 AM', remarks: '' },
-  { id: '20251570', name: 'Silva, Ma. Katrina', section: 'BSIS 2D', status: 'Present', timeIn: '07:58 AM', remarks: '' },
-  { id: '20251747', name: 'San Juan, Jewel', section: 'BSIS 2D', status: 'Absent', timeIn: '--', remarks: '' },
-  { id: '20251760', name: 'Quingco, Daine Andrew', section: 'BSIS 2D', status: 'Present', timeIn: '07:59 AM', remarks: '' },
-  { id: '20251637', name: 'Nombrado, Carl Edril', section: 'BSIS 2D', status: 'Present', timeIn: '08:00 AM', remarks: '' },
-  { id: '20251730', name: 'Obregon, Julia Hanna', section: 'BSIS 2D', status: 'Present', timeIn: '08:01 AM', remarks: '' }
+  { id: '20251510', name: 'Alcuizar, Goldwyn Josh Gayo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251650', name: 'Baguio, Leo Jay Bais', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251680', name: 'Bañas, Rhoman Pescador', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251698', name: 'Bautista, Marissa Angelino', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251546', name: 'Biadog, Mary Elena Laine Arevalo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251728', name: 'Bolar, Ahron', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251499', name: 'Busilacan, Anna Liza Sitchon', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251412', name: 'Carampatana, Ciara', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251576', name: 'Corpuz, Ernie Jr. Capillano', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251633', name: 'Demegillo, Jarkia Bediopacio', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251627', name: 'Dence, Kherbymhar Fernandez', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251439', name: 'Donesa, Den Marie Deriada', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251699', name: 'Duca, David Rupert Cabrera', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251744', name: 'Erasmo, Dhanice Marinduque', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251769', name: 'Ferrer, Janfrel Aplaon', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251765', name: 'Galono, Danica Miasis', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251648', name: 'Labto, Kenneth Jhey Majan', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251677', name: 'Legarde, Julienne Kaye Dusaran', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251532', name: 'Mario, Ven Joseph Burdeos', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251637', name: 'Nombrado, Carl Edril Bais', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251730', name: 'Obregon, Julia Hanna Barzo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251754', name: 'Panilan, Sherlyn Sardañas', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251522', name: 'Penetrante, Frederick Jr. Rojo', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251760', name: 'Quingco, Daine Melca', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251853', name: 'Robide, Jazper Zyre Pionora', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251747', name: 'San Juan, Jewel Treyes', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251808', name: 'Sedeño, Patrick Samson', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251751', name: 'Severo, Benedict Hernandez', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251570', name: 'Silva, Ma. Katrina Malayas', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251558', name: 'Sotela, Michael Tumilos', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251720', name: 'Tolentino, Chloe Jereza', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' },
+  { id: '20251624', name: 'Uy, Chrislyn Jae Perez', section: 'BSIS 2D', status: 'Present', timeIn: '--', remarks: '' }
 ];
 
 let state = loadState();
@@ -20,23 +44,7 @@ function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
-      const parsed = JSON.parse(saved);
-      // I-update lang ang record ni Penetrante, Fred Rojo kung naka-save pa sa 20250101
-      if (Array.isArray(parsed.students)) {
-        parsed.students.forEach(s => {
-          if (s.name === 'Penetrante, Fred Rojo' || s.id === '20250101') {
-            s.id = '20251522';
-          }
-        });
-      }
-      if (Array.isArray(parsed.logs)) {
-        parsed.logs.forEach(l => {
-          if (typeof l.text === 'string' && l.text.includes('Penetrante, Fred Rojo')) {
-            l.text = l.text.replace(/20250101/g, '20251522');
-          }
-        });
-      }
-      return parsed;
+      return JSON.parse(saved);
     } catch (e) {
       console.error('Corrupted storage, resetting.', e);
     }
@@ -46,8 +54,7 @@ function loadState() {
     session: 'GECCON - The Contemporary World (BSIS 2D)',
     notes: '',
     logs: [
-      { text: '20251522 (Penetrante, Fred Rojo) marked Present', time: '07:55 AM' },
-      { text: '20251532 (Mario, Ven Joseph) marked Late', time: '08:12 AM' }
+      { text: 'Loaded BSIS 2D Official Roster (32 Students)', time: getCurrentTimeStr() }
     ],
     students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS))
   };
