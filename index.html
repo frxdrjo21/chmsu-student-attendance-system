@@ -30,10 +30,15 @@
         </select>
 
         <select id="sessionSelect" aria-label="Select Subject or Event">
-          <option value="IS 214 - Systems Analysis & Design (BSIS 2D)">IS 214 - Systems Analysis & Design (BSIS 2D)</option>
-          <option value="IS 212 - Object-Oriented Programming (BSIS 2D)">IS 212 - Object-Oriented Programming (BSIS 2D)</option>
-          <option value="IS 215 - Enterprise Architecture (BSIS 2D)">IS 215 - Enterprise Architecture (BSIS 2D)</option>
-          <option value="CamSo Fest General Assembly">CamSo Fest General Assembly</option>
+          <option value="GECCON - The Contemporary World (BSIS 2D)">GECCON - The Contemporary World (BSIS 2D)</option>
+          <option value="ITECP2 - Computer Programming 2 (BSIS 2D)">ITECP2 - Computer Programming 2 (BSIS 2D)</option>
+          <option value="ISENAR 203 - Enterprise Architecture (BSIS 2D)">ISENAR 203 - Enterprise Architecture (BSIS 2D)</option>
+          <option value="BSMGT3 203 - Business Process Management and Outsourcing (BSIS 2D)">BSMGT3 203 - Business Process Management and Outsourcing (BSIS 2D)</option>
+          <option value="GECREA - Readings in Philippine History (BSIS 2D)">GECREA - Readings in Philippine History (BSIS 2D)</option>
+          <option value="GEESCI - Environmental Science (BSIS 2D)">GEESCI - Environmental Science (BSIS 2D)</option>
+          <option value="GEEPPC - Philippine Popular Culture (BSIS 2D)">GEEPPC - Philippine Popular Culture (BSIS 2D)</option>
+          <option value="GECETH - Ethics (BSIS 2D)">GECETH - Ethics (BSIS 2D)</option>
+          <option value="PEPF03 - PATHFit 3: Dances (BSIS 2D)">PEPF03 - PATHFit 3: Dances (BSIS 2D)</option>
         </select>
 
         <div class="clock-pill" id="liveClock">--:--:--</div>
@@ -84,13 +89,13 @@
       <div class="panel-grid">
         <div class="card">
           <h2>Quick ID Check-In</h2>
-          <p class="muted">Enter a Student ID (e.g., <code>2025-00101</code>) or click a student card on the right to log attendance.</p>
+          <p class="muted">Enter a Student ID (e.g., <code>20251234</code>) or click a student card on the right to log attendance.</p>
 
           <form id="checkinForm" class="checkin-form">
             <input
               type="text"
               id="studentIdInput"
-              placeholder="Enter Student ID (e.g. 2025-00101)"
+              placeholder="Enter Student ID (e.g. 20251234)"
               autocomplete="off"
               required
             />
@@ -160,7 +165,7 @@
         <div class="card-header-row">
           <div>
             <h2>Session Summary Report</h2>
-            <p class="muted" id="reportMeta">Talisay Main Campus • IS 214 - Systems Analysis & Design (BSIS 2D)</p>
+            <p class="muted" id="reportMeta">Talisay Main Campus • ISENAR 203 - Enterprise Architechture (BSIS 2D)</p>
           </div>
           <div class="export-actions">
             <button id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
@@ -240,7 +245,7 @@
       <div class="pass-body">
         <div class="qr-box" id="qrVisual"></div>
         <h3 id="passName">Student Name</h3>
-        <p class="mono" id="passId">2025-00101</p>
+        <p class="mono" id="passId">20251234</p>
         <p class="muted" id="passSection">BSIS 2D</p>
         <div class="pass-meta">
           <div><span>Campus</span><strong id="passCampus">Talisay Main</strong></div>
