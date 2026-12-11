@@ -557,3 +557,170 @@ resetBtn.addEventListener('click', () => {
 });
 
 renderAll();
+
+/* ==========================================================================
+   INTERACTIVE MOUSE-REACTIVE CONSTELLATION & CURSOR SPOTLIGHT ENGINE
+   ========================================================================== */
+(function initInteractiveBackground() {
+  const canvas = document.getElementById('bgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const mouse = { x: -9999, y: -9999, radius: 170 };
+  const ripples = [];
+  const particles = [];
+  const PARTICLE_COUNT = Math.min(75, Math.floor((width * height) / 16000));
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+
+    const chip = e.target.closest('.student-chip');
+    if (chip) {
+      const rect = chip.getBoundingClientRect();
+      chip.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      chip.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }
+  });
+
+  window.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  window.addEventListener('click', (e) => {
+    ripples.push({
+      x: e.clientX,
+      y: e.clientY,
+      radius: 4,
+      maxRadius: 130,
+      alpha: 0.45
+    });
+  });
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.65;
+      this.vy = (Math.random() - 0.5) * 0.65;
+      this.size = Math.random() * 2.2 + 1.2;
+      this.isGold = Math.random() > 0.78;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < mouse.radius && dist > 28) {
+        this.x += (dx / dist) * 0.55;
+        this.y += (dy / dist) * 0.55;
+      }
+    }
+
+    draw(isDark) {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      if (this.isGold) {
+        ctx.fillStyle = isDark ? 'rgba(250, 204, 21, 0.75)' : 'rgba(202, 138, 4, 0.55)';
+      } else {
+        ctx.fillStyle = isDark ? 'rgba(16, 185, 129, 0.7)' : 'rgba(11, 93, 59, 0.42)';
+      }
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    const isDark = document.body.classList.contains('dark-mode');
+
+    if (mouse.x > 0 && mouse.y > 0) {
+      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 240);
+      if (isDark) {
+        grad.addColorStop(0, 'rgba(16, 185, 129, 0.14)');
+        grad.addColorStop(0.5, 'rgba(234, 179, 8, 0.05)');
+        grad.addColorStop(1, 'transparent');
+      } else {
+        grad.addColorStop(0, 'rgba(11, 93, 59, 0.09)');
+        grad.addColorStop(0.5, 'rgba(234, 179, 8, 0.04)');
+        grad.addColorStop(1, 'transparent');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p1 = particles[i];
+      p1.update();
+      p1.draw(isDark);
+
+      const distMouse = Math.hypot(mouse.x - p1.x, mouse.y - p1.y);
+      if (distMouse < mouse.radius) {
+        const opacity = (1 - distMouse / mouse.radius) * (isDark ? 0.55 : 0.35);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = isDark
+          ? `rgba(250, 204, 21, ${opacity})`
+          : `rgba(11, 93, 59, ${opacity})`;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      }
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        if (dist < 115) {
+          const opacity = (1 - dist / 115) * (isDark ? 0.24 : 0.14);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = isDark
+            ? `rgba(16, 185, 129, ${opacity})`
+            : `rgba(11, 93, 59, ${opacity})`;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.radius += 3.5;
+      r.alpha -= 0.014;
+      if (r.alpha <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = isDark
+        ? `rgba(250, 204, 21, ${r.alpha})`
+        : `rgba(11, 93, 59, ${r.alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
