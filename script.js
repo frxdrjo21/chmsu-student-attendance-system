@@ -724,3 +724,42 @@ renderAll();
 
   animate();
 })();
+
+/* ==========================================================================
+   CIRCULAR FAVICON GENERATOR (Pabilog na CHMSU Logo sa Browser Tab)
+   ========================================================================== */
+(function makeCircularFavicon() {
+  const img = new Image();
+  img.src = './chmsu-logo.jpg';
+
+  img.onload = () => {
+    const size = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    // Gumawa ng pabilog na mask
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+
+    // Puting background sa loob ng bilog para malinis ang gilid
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+
+    // I-draw ang CHMSU logo sa loob ng bilog
+    ctx.drawImage(img, 0, 0, size, size);
+
+    // I-update o gumawa ng <link rel="icon"> sa <head>
+    let link = document.querySelector("link[rel*='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.type = 'image/png';
+    link.href = canvas.toDataURL('image/png');
+  };
+})();
