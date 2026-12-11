@@ -52,6 +52,21 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Interactive Mouse-Reactive Background Canvas */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.topbar, main.container {
+  position: relative;
+  z-index: 1;
+}
+
 code, .mono {
   font-family: 'JetBrains Mono', monospace;
 }
@@ -201,10 +216,10 @@ body.dark-mode .btn-primary {
 
 .full-width-btn {
   width: 100%;
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
 }
 
-/* Stats Grid */
+/* Stats Grid (Glassmorphism) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -213,11 +228,24 @@ body.dark-mode .btn-primary {
 }
 
 .stat-card {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius);
   padding: 1rem 1.2rem;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark-mode .stat-card {
+  background: rgba(19, 28, 36, 0.72);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--chmsu-green);
 }
 
 .stat-label {
@@ -301,7 +329,7 @@ body.dark-mode .tab-btn.active {
   display: block;
 }
 
-/* Cards & Panels */
+/* Cards & Panels (Glassmorphism) */
 .panel-grid {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
@@ -315,11 +343,18 @@ body.dark-mode .tab-btn.active {
 }
 
 .card {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: var(--radius);
   padding: 1.35rem;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .card {
+  background: rgba(19, 28, 36, 0.76);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
 }
 
 .card h2 {
@@ -473,7 +508,7 @@ textarea,
   gap: 0.5rem;
 }
 
-/* Quick Cards */
+/* Quick Cards with Cursor Spotlight */
 .quick-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -481,6 +516,8 @@ textarea,
 }
 
 .student-chip {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -489,12 +526,31 @@ textarea,
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  transition: 0.15s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.student-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    180px circle at var(--mouse-x, -100px) var(--mouse-y, -100px),
+    rgba(16, 185, 129, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.student-chip:hover::before {
+  opacity: 1;
 }
 
 .student-chip:hover {
   border-color: var(--chmsu-green);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(11, 93, 59, 0.12);
 }
 
 .student-chip strong {
@@ -760,6 +816,7 @@ th {
   width: 152px !important;
   height: 152px !important;
 }
+
 .pass-meta {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -777,7 +834,7 @@ th {
 }
 
 @media print {
-  .topbar, .tabs, .btn, .toolbar, .quick-cards-grid, #tab-checkin, #tab-roster {
+  #bgCanvas, .topbar, .tabs, .btn, .toolbar, .quick-cards-grid, #tab-checkin, #tab-roster {
     display: none !important;
   }
   #tab-reports {
